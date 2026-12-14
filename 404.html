@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Moved to brillianttiger.io</title>
+<link rel="canonical" href="https://brillianttiger.io/">
+<script>
+(function () {
+  // Sends one page_view to the company GA property, then moves to the same path on the new address.
+  var path = location.pathname;
+  var to = (function (p) {
+    if (/^\/dodam(\/|$)/.test(p)) return 'https://dodam.brillianttiger.io' + (p.slice(6) || '/');
+    if (/^\/ai-coworker-without-me(\/|$)/.test(p)) return 'https://coworker.brillianttiger.io' + (p.slice(23) || '/');
+    return 'https://brillianttiger.io' + p;
+  })(path) + location.search + location.hash;
+  var done = false;
+  function go() { if (done) return; done = true; location.replace(to); }
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-PKM6YMSG66', { send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false });
+  gtag('event', 'page_view', { page_location: location.href, page_title: 'redirect', redirect_from: location.hostname + path, redirect_to: to, event_callback: go, event_timeout: 1200 });
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=G-PKM6YMSG66';
+  s.onerror = go;
+  document.head.appendChild(s);
+  setTimeout(go, 1500);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://brillianttiger.io/"></noscript>
+<style>body{font:16px/1.6 -apple-system,BlinkMacSystemFont,"Pretendard",sans-serif;margin:3rem auto;max-width:36rem;padding:0 1rem;color:#222}a{color:#c2410c}</style>
+</head>
+<body>
+<p>This address moved to <a href="https://brillianttiger.io/">https://brillianttiger.io/</a>.</p>
+</body>
+</html>

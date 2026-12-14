@@ -1,0 +1,24 @@
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  redirect-pages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: every page counts into G-PKM6YMSG66 and moves to brillianttiger.io
+        run: |
+          set -e
+          test "$(cat CNAME)" != ""
+          for f in $(git ls-files '*.html'); do
+            grep -q "gtag/js?id=G-PKM6YMSG66" "$f" || { echo "$f: GA tag missing"; exit 1; }
+            grep -q "'config', 'G-PKM6YMSG66'" "$f" || { echo "$f: GA config missing"; exit 1; }
+            grep -q "brillianttiger.io" "$f" || { echo "$f: target brillianttiger.io missing"; exit 1; }
+            grep -q "location.replace(to)" "$f" || { echo "$f: no redirect"; exit 1; }
+          done
+          echo ok

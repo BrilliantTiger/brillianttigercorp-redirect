@@ -1,0 +1,9 @@
+# brillianttigercorp-redirect
+
+GitHub Pages site for the old web address `brillianttigercorp.com` (and `www`). Every page records one page_view in the company GA property of the home page (G-PKM6YMSG66) and then sends the visitor to the new address, keeping the path:
+
+- `/dodam/…` → https://dodam.brillianttiger.io/…
+- `/ai-coworker-without-me/…` → https://coworker.brillianttiger.io/…
+- anything else → https://brillianttiger.io/…
+
+Only the web records of brillianttigercorp.com point here; its mail records are untouched.
